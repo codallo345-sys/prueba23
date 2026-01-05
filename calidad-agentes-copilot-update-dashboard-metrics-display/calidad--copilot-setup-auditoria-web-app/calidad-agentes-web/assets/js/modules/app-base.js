@@ -112,11 +112,18 @@ export function registerBase(App) {
       });
     }
 
+    // Use event delegation for buttons that might not exist at initialization
     document.addEventListener('click', (e) => {
       if (e.target && e.target.id === 'configWeeksBtn') {
         e.preventDefault();
         e.stopImmediatePropagation();
         this.openWeekConfigModal();
+      }
+      
+      if (e.target && e.target.id === 'bulkPasteMetricsBtn') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        this.openBulkPasteModal();
       }
     });
 
@@ -146,11 +153,6 @@ export function registerBase(App) {
     const manualMetricsForm = document.getElementById('manualMetricsForm');
     if (manualMetricsForm) {
       manualMetricsForm.addEventListener('submit', (e) => this.handleManualMetricsSubmit(e));
-    }
-    
-    const bulkPasteMetricsBtn = document.getElementById('bulkPasteMetricsBtn');
-    if (bulkPasteMetricsBtn) {
-      bulkPasteMetricsBtn.addEventListener('click', () => this.openBulkPasteModal());
     }
     
     const closeBulkPasteBtn = document.getElementById('closeBulkPasteBtn');
