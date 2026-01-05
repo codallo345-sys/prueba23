@@ -131,6 +131,7 @@ body {
   align-items: center;
   transition: all 0.2s ease;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
 }
 .nav-btn i { color: #38CEA6; font-size: 1.1rem; }
 .nav-btn:hover { 
